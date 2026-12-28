@@ -2,7 +2,7 @@
 module.exports = ({ config }) => {
   const numero = Number(process.env.BUILD_NUMBER) || 1; // fourni par Codemagic
   const essai = process.env.VARIANTE === 'essai';
-  // À fixer définitivement avant la première publication : une boutique ne permet plus de le changer.
+  // Définitif : le changer créerait une autre application, sans les données existantes.
   const identifiant = 'tn.budgetobjectifs.app' + (essai ? '.essai' : '');
   return {
     ...config,

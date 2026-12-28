@@ -34,4 +34,5 @@ npm run lint
 - « Épargne prévue » se saisit dans les réglages, en attendant le module Objectifs.
 - Les suppressions sont marquées et datées, pour la future synchronisation.
 - La sauvegarde automatique d'Android est désactivée : elle restaurerait la base sans sa clé.
+- L'export CSV n'est pas chiffré. C'est une copie lisible, pas une sauvegarde : l'application ne sait pas la réimporter.
 - La version web sert aux tests, pas à la publication.

@@ -4,16 +4,19 @@ import { Linking, Platform, Pressable, View } from 'react-native';
 import { ChampDate } from '../composants/ChampDate';
 import { useTheme } from '../composants/theme';
 import { Bouton, Carte, Champ, Chevron, Discret, Erreur, Interrupteur, Ligne, Liste, Page, T } from '../composants/ui';
+import { versCsv } from '../domaine/export';
 import { JOURS } from '../domaine/dates';
 import { lireMontant, versSaisie } from '../domaine/montants';
 import { alertesAutorisees, demanderAlertes, programmerAlertes } from '../etat/alertes';
 import { useMagasin } from '../etat/Magasin';
+import { partagerCsv } from '../etat/partage';
 
 const Titre = ({ children }: { children: string }) => <T t={18} g={700} accessibilityRole="header" style={{ marginTop: 20, marginBottom: 8 }}>{children}</T>;
 
 export default function EcranReglages() {
   const th = useTheme();
-  const { donnees: { reglages: r }, chiffree, ecrire } = useMagasin();
+  const { donnees, chiffree, ecrire, dire } = useMagasin();
+  const r = donnees.reglages;
   const [autorise, setAutorise] = useState(true);
   const [epargne, setEpargne] = useState(r.epargneMensuelle ? versSaisie(r.epargneMensuelle) : '');
   const [erreur, setErreur] = useState('');
@@ -23,6 +26,15 @@ export default function EcranReglages() {
     setAutorise(ok);
     if (ok) await programmerAlertes(r);
     else if (Platform.OS !== 'web') Linking.openSettings();
+  };
+  const exporter = async () => {
+    if (!donnees.operations.length) return dire({ texte: "Il n'y a encore aucune opération à exporter." });
+    try {
+      await partagerCsv(versCsv(donnees));
+    } catch (e) {
+      console.error(e);
+      dire({ texte: "L'export a échoué. Réessaie." });
+    }
   };
   return (
     <Page titre="Réglages">
@@ -51,8 +63,11 @@ export default function EcranReglages() {
       <Erreur texte={erreur} />
       <Bouton titre="Enregistrer l'épargne" style={{ marginTop: 8 }} onPress={() => { const v = epargne.trim() ? lireMontant(epargne) : 0; if (v === null) return setErreur('Saisis un montant valide.'); setErreur(''); ecrire((x) => x.regler({ epargneMensuelle: v }), { texte: 'Épargne prévue enregistrée' }); }} />
       <Discret style={{ marginTop: 6 }}>Ce montant est retiré du reste à dépenser.</Discret>
+      <Titre>Mes données</Titre>
+      <Liste><Ligne premiere titre="Exporter en CSV" detail="S'ouvre dans Excel. Le fichier n'est pas chiffré." droite={<Chevron />} onPress={exporter} /></Liste>
+      <Discret style={{ marginTop: 6 }}>Exporte chaque semaine et garde le fichier hors du téléphone : l&apos;application n&apos;a pas encore de sauvegarde.</Discret>
       <Titre>Confidentialité</Titre>
-      <Liste><Ligne premiere titre="Données sur ce téléphone" detail={chiffree ? 'Base chiffrée. Rien ne quitte ton téléphone.' : "Version d'essai : la base n'est pas chiffrée."} /></Liste>
+      <Liste><Ligne premiere titre="Données sur ce téléphone" detail={chiffree ? 'Base chiffrée. Rien ne quitte ton téléphone, sauf ce que tu exportes.' : "Version d'essai : la base n'est pas chiffrée."} /></Liste>
     </Page>
   );
 }

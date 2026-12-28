@@ -5,6 +5,7 @@ import type { Donnees } from '../domaine/types';
 import type { Depot } from '../donnees/depot';
 import { ouvrirDepot } from '../donnees/ouvrir';
 import { programmerAlertes } from './alertes';
+import { effacerCopie } from './partage';
 
 /** Une écriture à la fois : expo-sqlite mêlerait sinon deux transactions. */
 let file: Promise<unknown> = Promise.resolve();
@@ -48,6 +49,13 @@ export function FournisseurMagasin({ children, attente, erreur }: { children: Re
       .catch((e: unknown) => setPanne(e instanceof Error ? e.message : String(e)));
   }, []);
   useEffect(demarrer, [demarrer]);
+  useEffect(() => {
+    try {
+      effacerCopie();
+    } catch (e) {
+      console.warn(e);
+    }
+  }, []);
 
   // La date change à minuit, ou pendant que l'application est en arrière-plan.
   useEffect(() => {

@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import * as A from '../src/domaine/argent';
 import * as D from '../src/domaine/dates';
+import { versCsv } from '../src/domaine/export';
 import * as M from '../src/domaine/montants';
 import type { Operation, Recurrence, Reglages, TypeOperation } from '../src/domaine/types';
 
@@ -77,4 +78,10 @@ test('dates : fuseau, semaines, alerte du bilan', () => {
   expect(D.dateLocale(new Date(2027, 1, 7, 23, 55))).toBe('2027-02-07');
   expect(['2027-02-07', '2027-02-08', '2027-02-11'].map(D.semaineDuBilan)).toEqual(['2027-02-01', '2027-02-01', '2027-02-08']);
   expect(D.finMois('2028-02-10')).toBe('2028-02-29');
+});
+test('Export CSV : signes, virgule décimale, tri, guillemets et formules neutralisées', () => {
+  const ops = [op('2027-02-03', 'depense', 1250.5, 'autres', '=1+1'), op('2027-02-01', 'revenu', 2900, null, 'Salaire "net"; février'), op('2027-02-04', 'remboursement', 0.05)];
+  expect(versCsv({ operations: ops, categories: [{ ...cat('autres', true), nom: 'Études' }] })).toBe(
+    '\ufeffDate;Type;Catégorie;Note;Montant (TND)\r\n2027-02-01;Revenu;"";"Salaire ""net""; février";2900\r\n2027-02-03;Dépense;"Études";"\'=1+1";-1250,500\r\n2027-02-04;Remboursement;"Études";"";0,050\r\n'
+  );
 });

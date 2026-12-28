@@ -27,4 +27,4 @@ Demande un compte Apple Developer payant.
 2. Crée une clé API App Store Connect et ajoute-la dans Codemagic : Team integrations > Developer Portal, sous le nom `codemagic`.
 3. Dans Code signing identities, ajoute un certificat de distribution et un profil App Store pour cet identifiant.
 
-L'identifiant est provisoire. Pour le changer, modifie `mobile/app.config.js` et `codemagic.yaml` avant la première publication.
+L'identifiant est définitif : le changer créerait une autre application, sans les données existantes.
