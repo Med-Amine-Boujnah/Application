@@ -9,7 +9,7 @@ npm install
 npx expo start
 ```
 
-Le QR code s'ouvre avec Expo Go, pour un essai rapide. **Dans Expo Go, la base n'est pas chiffrée** : SQLCipher demande une version compilée (`npx expo run:android`, `npx expo run:ios` ou EAS Build). Une version compilée sans SQLCipher refuse de démarrer. L'identifiant de l'application (`bundleIdentifier`, `package`) reste à choisir avec son nom.
+Le QR code s'ouvre avec Expo Go, pour un essai rapide. **Dans Expo Go, la base n'est pas chiffrée** : SQLCipher demande une version compilée (`npx expo run:android`, `npx expo run:ios` ou EAS Build). Une version compilée sans SQLCipher refuse de démarrer. Pour compiler sans Mac ni Android Studio : [CODEMAGIC.md](CODEMAGIC.md).
 
 ## Vérifier
 
