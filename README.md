@@ -13,8 +13,12 @@ Une application iOS et Android pour suivre ses dépenses, ses tâches et ses obj
 
 C'est une maquette de validation, pas la base de code de l'application.
 
+## Étape 2 : module Argent
+
+`mobile/` contient l'application React Native (Expo). Voir [mobile/README.md](mobile/README.md).
+
 ## Étapes suivantes
 
-Argent, Tâches, Objectifs, test fermé, publication. Pile prévue : React Native avec Expo, SQLite, Supabase.
+Tâches, Objectifs, test fermé, publication.
 
-Icônes : [Lucide](https://lucide.dev), licence ISC.
+Icônes : [Lucide](https://lucide.dev), licence ISC. Police : Schibsted Grotesk, licence OFL.
